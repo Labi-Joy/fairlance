@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FairLance
 
-## Getting Started
+Milestone escrow on Solana where an AI agent verifies deliverables and releases USDC automatically. Built for freelancers and students who can't afford to be ghosted.
 
-First, run the development server:
+## How it works
+
+1. **Fund** — Client deposits USDC on Solana. Scope, deliverables, deadline and acceptance criteria are hashed into the escrow at creation.
+2. **Build** — Freelancer ships a deliverable: a URL, a repo, a Figma, or a voice note.
+3. **Verify** — An AI agent checks the delivered work against the signed acceptance criteria. The reasoning is stored off-chain with its hash committed on-chain.
+4. **Paid** — If criteria pass, the agent signs the release and USDC lands in the freelancer's wallet.
+
+## Stack
+
+- **Solana** — settlement layer, USDC transfers, Anchor escrow program
+- **Firecrawl** — scrapes delivered URLs and repos for verification plus scheduled contribution snapshots
+- **ElevenLabs** — voice statement capture (STT) and verdict read-back (TTS) for disputes
+- **Supabase** — off-chain job metadata, submissions, agent rulings
+- **Next.js 16** — web app and API routes
+- **Solana Mobile** — mobile wallet integration
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requires Node 22+.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Landing and app are a single Next.js project deployable to Vercel.
+Anchor program lives in `programs/fairlance` and deploys to Solana devnet.
 
-## Learn More
+## Network
 
-To learn more about Next.js, take a look at the following resources:
+Devnet by default. The active cluster is shown in the top nav and users can toggle. Mainnet-beta is view-only for now.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
