@@ -1,0 +1,62 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=clash-display@500,600,700&display=swap");
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: oklch(0.955 0.015 85);
+  --butter: oklch(0.91 0.065 95);
+  --butter-deep: oklch(0.86 0.09 90);
+  --rosybrown: oklch(0.68 0.065 25);
+  --rosybrown-soft: oklch(0.85 0.04 25);
+  --forest: oklch(0.42 0.09 150);
+  --ink: oklch(0.19 0.015 60);
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Satoshi", sans-serif;
+  letter-spacing: -0.015em;
+  overflow: hidden;
+}
+
+.slide {
+  width: 1920px;
+  height: 1080px;
+  padding: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.display {
+  font-family: "Clash Display", "Satoshi", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--rosybrown);
+}
+
+.rose { color: var(--rosybrown); }
+.forest { color: var(--forest); }
+.cream { color: var(--cream); }
+.ink { color: var(--ink); }
+
+/* Logo mark - F reversed-L */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--rosybrown);
+}

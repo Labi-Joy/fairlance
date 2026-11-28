@@ -1,11 +1,11 @@
+import { LogoMark } from "@/components/app/logo-mark";
+
 export function Footer() {
   return (
     <footer className="bg-ink px-5 py-14 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-butter">
-            <span className="text-[14px] font-semibold text-ink">F</span>
-          </span>
+          <LogoMark size={32} bg="oklch(0.91 0.065 95)" fg="oklch(0.19 0.015 60)" />
           <span className="font-display text-[20px] font-semibold text-cream">
             FairLance
           </span>
