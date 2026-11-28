@@ -27,7 +27,7 @@ export function AppNav() {
             href="/app/new"
             className="rounded-full px-4 py-2 transition-colors hover:text-ink"
           >
-            New escrow
+            Post a job
           </Link>
         </nav>
         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -46,7 +46,7 @@ export function AppNav() {
           href="/app/new"
           className="shrink-0 rounded-full bg-ink px-3 py-1 text-cream"
         >
-          + New escrow
+          + Post
         </Link>
       </nav>
     </header>

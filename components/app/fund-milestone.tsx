@@ -170,9 +170,14 @@ export function FundMilestone({ milestoneId, amountUsdc, escrowPda }: Props) {
         </button>
       </div>
       {escrowPda && (
-        <div className="mt-3 overflow-hidden truncate font-mono text-[10px] text-ink/50">
-          Vault: {escrowPda.slice(0, 10)}...{escrowPda.slice(-6)}
-        </div>
+        <a
+          href={explorerUrl("devnet", "address", escrowPda)}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-3 inline-block overflow-hidden truncate font-mono text-[10px] text-ink/50 hover:text-ink hover:underline"
+        >
+          Vault: {escrowPda.slice(0, 10)}...{escrowPda.slice(-6)} ↗
+        </a>
       )}
       {error && (
         <div className="mt-3 rounded-xl bg-rosybrown-soft/60 p-3 text-[12px] text-ink">
