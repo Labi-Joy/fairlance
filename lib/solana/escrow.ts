@@ -14,12 +14,16 @@ import {
   createAssociatedTokenAccountInstruction,
   mintTo,
 } from "@solana/spl-token";
-import { CLUSTERS } from "./cluster";
+import { CLUSTERS, type Cluster } from "./cluster";
 
 const USDC_DECIMALS = 6;
 
 export function devnetConnection() {
   return new Connection(CLUSTERS.devnet.endpoint, "confirmed");
+}
+
+export function clusterConnection(cluster: Cluster) {
+  return new Connection(CLUSTERS[cluster].endpoint, "confirmed");
 }
 
 export function toSmallest(amountUsdc: number) {

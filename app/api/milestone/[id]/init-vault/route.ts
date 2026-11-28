@@ -1,15 +1,18 @@
 import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { newVault } from "@/lib/solana/escrow";
-import { getTestMint } from "@/lib/solana/mint";
+import { getMintForCluster } from "@/lib/solana/mint";
+import type { Cluster } from "@/lib/solana/cluster";
 
 export const runtime = "nodejs";
 
 export async function POST(
-  _: Request,
+  req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  const url = new URL(req.url);
+  const cluster = (url.searchParams.get("cluster") ?? "devnet") as Cluster;
   const db = supabaseServer();
 
   const { data: existing } = await db
@@ -21,7 +24,7 @@ export async function POST(
     return NextResponse.json({ vaultPubkey: existing.vault_pubkey, mint: existing.mint });
   }
 
-  const mint = await getTestMint();
+  const mint = await getMintForCluster(cluster);
   const v = newVault();
   const { error } = await db.from("milestone_vaults").insert({
     milestone_id: id,
