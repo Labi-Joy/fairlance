@@ -34,7 +34,6 @@ export function AppNav() {
         </div>
       </div>
       <nav className="flex items-center gap-2 overflow-x-auto border-t border-ink/10 bg-cream/70 px-4 py-2 text-[13px] text-ink/70 md:hidden">
-        <NetworkToggle className="shrink-0" />
         <Link
           href="/app"
           className="shrink-0 rounded-full px-3 py-1 transition-colors hover:text-ink"
@@ -47,6 +46,7 @@ export function AppNav() {
         >
           + Post
         </Link>
+        <NetworkToggle className="ml-auto shrink-0" />
       </nav>
     </header>
   );
