@@ -6,10 +6,8 @@ type Props = {
 };
 
 /**
- * FairLance logo mark: "F⅃" — the second character is a mirrored L, so the
- * two letters together read as a small geometric sigil (F facing one way,
- * reversed L facing the other). Rendered as SVG for consistent cross-font
- * appearance.
+ * FairLance logo mark: "F⅃" — the second character is a mirrored L.
+ * Letters sit centered in the circle with generous padding.
  */
 export function LogoMark({
   size = 40,
@@ -26,13 +24,13 @@ export function LogoMark({
       aria-label="FairLance"
     >
       <circle cx="20" cy="20" r="20" fill={bg} />
-      {/* F — stem + two horizontal arms */}
-      <rect x="11" y="11" width="2.6" height="18" fill={fg} rx="0.3" />
-      <rect x="11" y="11" width="9" height="2.6" fill={fg} rx="0.3" />
-      <rect x="11" y="18.7" width="6.5" height="2.3" fill={fg} rx="0.3" />
+      {/* F — stem + two horizontal arms (smaller, centered) */}
+      <rect x="14" y="14" width="2" height="12" fill={fg} rx="0.2" />
+      <rect x="14" y="14" width="6.5" height="2" fill={fg} rx="0.2" />
+      <rect x="14" y="19.4" width="5" height="1.8" fill={fg} rx="0.2" />
       {/* ⅃ — mirrored L */}
-      <rect x="26.4" y="11" width="2.6" height="18" fill={fg} rx="0.3" />
-      <rect x="20" y="26.4" width="9" height="2.6" fill={fg} rx="0.3" />
+      <rect x="24" y="14" width="2" height="12" fill={fg} rx="0.2" />
+      <rect x="19.5" y="24" width="6.5" height="2" fill={fg} rx="0.2" />
     </svg>
   );
 }
