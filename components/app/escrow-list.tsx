@@ -10,6 +10,8 @@ type Row = {
   title: string;
   status: string;
   created_at: string;
+  client_wallet: string;
+  freelancer_wallet: string | null;
   milestones: {
     id: string;
     amount_usdc: number;
@@ -28,104 +30,109 @@ const statusTint: Record<string, string> = {
   refunded: "bg-ink/10 text-ink/70",
 };
 
+type Filter = "all" | "client" | "freelancer";
+
 export function EscrowList() {
   const { publicKey } = useWallet();
   const [rows, setRows] = useState<Row[] | null>(null);
-  const [totals, setTotals] = useState({ active: 0, locked: 0, released: 0 });
+  const [filter, setFilter] = useState<Filter>("all");
+
+  const wallet = publicKey?.toBase58() ?? null;
 
   useEffect(() => {
-    if (!publicKey) return;
-    const wallet = publicKey.toBase58();
+    if (!wallet) return;
     const db = supabaseBrowser();
     (async () => {
       const { data } = await db
         .from("jobs")
-        .select("id, title, status, created_at, milestones(id, amount_usdc, status, escrow_pda)")
+        .select(
+          "id, title, status, created_at, client_wallet, freelancer_wallet, milestones(id, amount_usdc, status, escrow_pda)"
+        )
         .or(`client_wallet.eq.${wallet},freelancer_wallet.eq.${wallet}`)
         .order("created_at", { ascending: false });
-      const list = (data ?? []) as Row[];
-      setRows(list);
-
-      let active = 0;
-      let locked = 0;
-      let released = 0;
-      for (const j of list) {
-        for (const m of j.milestones ?? []) {
-          if (["funded", "submitted", "verified"].includes(m.status)) {
-            active += 1;
-            locked += Number(m.amount_usdc);
-          } else if (m.status === "released") {
-            released += Number(m.amount_usdc);
-          }
-        }
-      }
-      setTotals({ active, locked, released });
+      setRows((data ?? []) as Row[]);
     })();
-  }, [publicKey]);
+  }, [wallet]);
 
   if (!rows) {
-    return <div className="rounded-[24px] bg-cream p-8 text-center text-[13px] text-ink/50 ring-1 ring-ink/10">Loading escrows...</div>;
+    return (
+      <div className="rounded-[24px] bg-cream p-8 text-center text-[13px] text-ink/50 ring-1 ring-ink/10">
+        Loading escrows...
+      </div>
+    );
   }
+
+  // Compute role-separated stats
+  let postedCount = 0, earnedCount = 0;
+  let lockedAsClient = 0, earnedTotal = 0;
+  for (const j of rows) {
+    const youClient = j.client_wallet === wallet;
+    const youFreelancer = j.freelancer_wallet === wallet;
+    for (const m of j.milestones ?? []) {
+      const amt = Number(m.amount_usdc);
+      if (youClient) {
+        postedCount += 1;
+        if (["funded", "submitted", "verified"].includes(m.status)) lockedAsClient += amt;
+      }
+      if (youFreelancer) {
+        earnedCount += 1;
+        if (m.status === "released") earnedTotal += amt;
+      }
+    }
+  }
+
+  // Filter rows
+  const filtered = rows.filter((j) => {
+    if (filter === "client") return j.client_wallet === wallet;
+    if (filter === "freelancer") return j.freelancer_wallet === wallet;
+    return true;
+  });
 
   return (
     <>
-      {/* Stats */}
-      <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
-        <div className="rounded-[20px] bg-butter p-5 sm:rounded-[24px] sm:p-6">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-rosybrown sm:text-[11px]">
-            Active escrows
-          </div>
-          <div className="mt-2 font-display text-[32px] font-semibold text-ink sm:mt-3 sm:text-[44px]">
-            {totals.active}
-          </div>
-        </div>
-        <div className="rounded-[20px] bg-cream p-5 ring-1 ring-ink/10 sm:rounded-[24px] sm:p-6">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-rosybrown sm:text-[11px]">
-            Locked value
-          </div>
-          <div className="mt-2 font-display text-[32px] font-semibold text-ink sm:mt-3 sm:text-[44px]">
-            ${totals.locked.toLocaleString()}
-            <span className="ml-1 text-[12px] font-sans text-ink/50 sm:text-[14px]">USDC</span>
-          </div>
-        </div>
-        <div className="col-span-2 rounded-[20px] bg-forest/10 p-5 ring-1 ring-forest/20 sm:rounded-[24px] sm:p-6 md:col-span-1">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-forest sm:text-[11px]">
-            Released to date
-          </div>
-          <div className="mt-2 font-display text-[32px] font-semibold text-ink sm:mt-3 sm:text-[44px]">
-            ${totals.released.toLocaleString()}
-            <span className="ml-1 text-[12px] font-sans text-ink/50 sm:text-[14px]">USDC</span>
-          </div>
-        </div>
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+        <StatCard eyebrow="Jobs posted" value={String(postedCount)} tone="butter" />
+        <StatCard
+          eyebrow="Locked (as client)"
+          value={`$${lockedAsClient.toLocaleString()}`}
+          suffix="USDC"
+          tone="cream"
+        />
+        <StatCard eyebrow="Jobs worked" value={String(earnedCount)} tone="butter" />
+        <StatCard
+          eyebrow="Earned"
+          value={`$${earnedTotal.toLocaleString()}`}
+          suffix="USDC"
+          tone="forest"
+        />
       </div>
 
-      {/* List */}
-      {rows.length === 0 ? (
-        <div className="rounded-[24px] bg-cream p-8 text-center ring-1 ring-ink/10 sm:p-12">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-butter sm:h-14 sm:w-14">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" aria-hidden>
-              <path d="M4 14h16M4 10h16M4 6h10M4 18h8" stroke="oklch(0.19 0.015 60)" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </div>
-          <h2 className="mt-5 font-display text-[20px] font-semibold text-ink sm:text-[22px]">
-            No escrows yet
-          </h2>
-          <p className="mt-2 max-w-sm mx-auto text-[13px] text-ink/60 sm:text-[14px]">
-            Post your first job and lock in the scope before anyone can ghost you.
-          </p>
-          <Link
-            href="/app/new"
-            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-cream transition-transform hover:-translate-y-0.5"
+      <div className="mb-4 flex items-center gap-2 text-[12px]">
+        {(["all", "client", "freelancer"] as const).map((f) => (
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            className={`rounded-full px-3 py-1.5 font-medium capitalize transition-colors ${
+              filter === f ? "bg-ink text-cream" : "bg-ink/5 text-ink/70 hover:bg-ink/10"
+            }`}
           >
-            Post a job
-          </Link>
-        </div>
+            {f === "all" ? "All" : f === "client" ? "I hired" : "I worked"}
+          </button>
+        ))}
+        <span className="ml-auto text-[11px] text-ink/50">
+          {filtered.length} {filtered.length === 1 ? "escrow" : "escrows"}
+        </span>
+      </div>
+
+      {filtered.length === 0 ? (
+        <EmptyState hasAnyEscrows={rows.length > 0} filter={filter} />
       ) : (
         <div className="space-y-3">
-          {rows.map((j) => {
+          {filtered.map((j) => {
             const m = j.milestones?.[0];
             const amount = m ? Number(m.amount_usdc) : 0;
             const status = m?.status ?? j.status;
+            const youClient = j.client_wallet === wallet;
             return (
               <Link
                 key={j.id}
@@ -133,9 +140,20 @@ export function EscrowList() {
                 className="group flex flex-col gap-3 rounded-[20px] bg-cream p-5 ring-1 ring-ink/10 transition-all hover:-translate-y-0.5 hover:ring-forest/30 sm:flex-row sm:items-center sm:justify-between sm:rounded-[24px] sm:p-6"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${statusTint[status] ?? "bg-ink/5 text-ink/70"}`}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+                        statusTint[status] ?? "bg-ink/5 text-ink/70"
+                      }`}
+                    >
                       {status}
+                    </span>
+                    <span
+                      className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+                        youClient ? "bg-rosybrown-soft/60 text-rosybrown" : "bg-forest/15 text-forest"
+                      }`}
+                    >
+                      {youClient ? "You hired" : "You worked"}
                     </span>
                     <span className="text-[11px] text-ink/50">
                       {new Date(j.created_at).toLocaleDateString()}
@@ -149,7 +167,9 @@ export function EscrowList() {
                   <div className="font-display text-[22px] font-semibold text-ink sm:text-[24px]">
                     ${amount.toLocaleString()}
                   </div>
-                  <div className="text-[10px] uppercase tracking-wider text-ink/50">USDC</div>
+                  <div className="text-[10px] uppercase tracking-wider text-ink/50">
+                    USDC
+                  </div>
                 </div>
               </Link>
             );
@@ -157,5 +177,100 @@ export function EscrowList() {
         </div>
       )}
     </>
+  );
+}
+
+function StatCard({
+  eyebrow,
+  value,
+  suffix,
+  tone,
+}: {
+  eyebrow: string;
+  value: string;
+  suffix?: string;
+  tone: "butter" | "cream" | "forest";
+}) {
+  const classes =
+    tone === "butter"
+      ? "bg-butter"
+      : tone === "forest"
+        ? "bg-forest/10 ring-1 ring-forest/20"
+        : "bg-cream ring-1 ring-ink/10";
+  return (
+    <div className={`rounded-[20px] p-5 sm:rounded-[24px] sm:p-6 ${classes}`}>
+      <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-rosybrown sm:text-[11px]">
+        {eyebrow}
+      </div>
+      <div className="mt-2 font-display text-[28px] font-semibold text-ink sm:mt-3 sm:text-[38px]">
+        {value}
+        {suffix && (
+          <span className="ml-1 text-[11px] font-sans text-ink/50 sm:text-[13px]">
+            {suffix}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function EmptyState({
+  hasAnyEscrows,
+  filter,
+}: {
+  hasAnyEscrows: boolean;
+  filter: Filter;
+}) {
+  if (filter === "client") {
+    return (
+      <div className="rounded-[24px] bg-cream p-8 text-center ring-1 ring-ink/10 sm:p-12">
+        <h2 className="font-display text-[20px] font-semibold text-ink sm:text-[22px]">
+          You haven&apos;t posted any jobs.
+        </h2>
+        <p className="mt-2 max-w-sm mx-auto text-[13px] text-ink/60 sm:text-[14px]">
+          Post your first job and lock in the scope before anyone can ghost you.
+        </p>
+        <Link
+          href="/app/new"
+          className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-cream transition-transform hover:-translate-y-0.5"
+        >
+          + Post a job
+        </Link>
+      </div>
+    );
+  }
+  if (filter === "freelancer") {
+    return (
+      <div className="rounded-[24px] bg-cream p-8 text-center ring-1 ring-ink/10 sm:p-12">
+        <h2 className="font-display text-[20px] font-semibold text-ink sm:text-[22px]">
+          No deliverables yet.
+        </h2>
+        <p className="mt-2 max-w-sm mx-auto text-[13px] text-ink/60 sm:text-[14px]">
+          When a client shares a FairLance link with you, open it and claim the
+          job. Your work history shows up here.
+        </p>
+      </div>
+    );
+  }
+  // all / empty
+  return (
+    <div className="rounded-[24px] bg-cream p-8 text-center ring-1 ring-ink/10 sm:p-12">
+      <h2 className="font-display text-[20px] font-semibold text-ink sm:text-[22px]">
+        {hasAnyEscrows ? "No escrows match this filter." : "No escrows yet."}
+      </h2>
+      <p className="mt-2 max-w-sm mx-auto text-[13px] text-ink/60 sm:text-[14px]">
+        {hasAnyEscrows
+          ? "Try another filter."
+          : "Post your first job as a client, or wait for a client to share a FairLance link with you as a freelancer."}
+      </p>
+      {!hasAnyEscrows && (
+        <Link
+          href="/app/new"
+          className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-cream transition-transform hover:-translate-y-0.5"
+        >
+          Post a job
+        </Link>
+      )}
+    </div>
   );
 }
