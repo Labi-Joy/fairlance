@@ -63,8 +63,8 @@ export function EscrowList() {
   }
 
   // Compute role-separated stats
-  let postedCount = 0, earnedCount = 0;
-  let lockedAsClient = 0, earnedTotal = 0;
+  let postedCount = 0, workedCount = 0;
+  let lockedAsClient = 0, pendingAsFreelancer = 0, earnedTotal = 0;
   for (const j of rows) {
     const youClient = j.client_wallet === wallet;
     const youFreelancer = j.freelancer_wallet === wallet;
@@ -75,7 +75,8 @@ export function EscrowList() {
         if (["funded", "submitted", "verified"].includes(m.status)) lockedAsClient += amt;
       }
       if (youFreelancer) {
-        earnedCount += 1;
+        workedCount += 1;
+        if (["funded", "submitted", "verified"].includes(m.status)) pendingAsFreelancer += amt;
         if (m.status === "released") earnedTotal += amt;
       }
     }
@@ -90,7 +91,7 @@ export function EscrowList() {
 
   return (
     <>
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
         <StatCard eyebrow="Jobs posted" value={String(postedCount)} tone="butter" />
         <StatCard
           eyebrow="Locked (as client)"
@@ -98,7 +99,14 @@ export function EscrowList() {
           suffix="USDC"
           tone="cream"
         />
-        <StatCard eyebrow="Jobs worked" value={String(earnedCount)} tone="butter" />
+        <StatCard eyebrow="Jobs worked" value={String(workedCount)} tone="butter" />
+        <StatCard
+          eyebrow="Pending payout"
+          value={`$${pendingAsFreelancer.toLocaleString()}`}
+          suffix="USDC"
+          tone="cream"
+          help="Locked by clients. Yours when the agent verifies your deliverable."
+        />
         <StatCard
           eyebrow="Earned"
           value={`$${earnedTotal.toLocaleString()}`}
@@ -185,11 +193,13 @@ function StatCard({
   value,
   suffix,
   tone,
+  help,
 }: {
   eyebrow: string;
   value: string;
   suffix?: string;
   tone: "butter" | "cream" | "forest";
+  help?: string;
 }) {
   const classes =
     tone === "butter"
@@ -198,11 +208,11 @@ function StatCard({
         ? "bg-forest/10 ring-1 ring-forest/20"
         : "bg-cream ring-1 ring-ink/10";
   return (
-    <div className={`rounded-[20px] p-5 sm:rounded-[24px] sm:p-6 ${classes}`}>
+    <div className={`rounded-[20px] p-5 sm:rounded-[24px] sm:p-6 ${classes}`} title={help}>
       <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-rosybrown sm:text-[11px]">
         {eyebrow}
       </div>
-      <div className="mt-2 font-display text-[28px] font-semibold text-ink sm:mt-3 sm:text-[38px]">
+      <div className="mt-2 font-display text-[28px] font-semibold text-ink sm:mt-3 sm:text-[36px]">
         {value}
         {suffix && (
           <span className="ml-1 text-[11px] font-sans text-ink/50 sm:text-[13px]">
