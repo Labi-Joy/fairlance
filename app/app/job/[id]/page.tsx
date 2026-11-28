@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
+import { SubmitDeliverable } from "@/components/app/submit-deliverable";
 
 export default async function JobDetail({ params }: PageProps<"/app/job/[id]">) {
   const { id } = await params;
@@ -86,10 +87,16 @@ export default async function JobDetail({ params }: PageProps<"/app/job/[id]">) 
         ))}
       </div>
 
+      {milestones && milestones.length > 0 && (
+        <div className="mt-6">
+          <SubmitDeliverable milestoneId={milestones[0].id} />
+        </div>
+      )}
+
       <div className="mt-8 rounded-[24px] bg-butter/40 p-6 text-center ring-1 ring-ink/10">
         <p className="text-[13px] text-ink/70">
-          Fund-on-chain lands in the next phase. Once Anchor is deployed, this
-          button will trigger the USDC transfer to escrow.
+          On-chain fund + release land with the Anchor program deploy. Agent
+          verification above works against live Firecrawl + Supabase right now.
         </p>
       </div>
     </div>
