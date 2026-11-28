@@ -76,14 +76,15 @@ export default function NewEscrow() {
 
       <div className="mt-5 sm:mt-6">
         <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-rosybrown sm:text-[12px]">
-          New escrow
+          Post a job
         </div>
         <h1 className="mt-2 font-display text-[32px] font-semibold tracking-[-0.03em] text-ink sm:text-[44px] md:text-[52px]">
           Set the terms.
         </h1>
         <p className="mt-3 max-w-xl text-[14px] text-ink/60 sm:text-[15px]">
-          Lock in the scope, deadline, and acceptance criteria. Once funded,
-          the agent will enforce these against any work submitted.
+          You&apos;re the client. Lock in the scope, deadline, and acceptance
+          criteria. Next step you&apos;ll fund the escrow with USDC and share
+          the job link with your freelancer.
         </p>
       </div>
 
@@ -203,7 +204,7 @@ export default function NewEscrow() {
             disabled={submitting}
             className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[14px] font-medium text-cream transition-transform hover:-translate-y-0.5 disabled:opacity-60"
           >
-            {submitting ? "Creating..." : "Save draft"}
+            {submitting ? "Creating..." : "Create & continue"}
             <span aria-hidden className="text-lg">
               {" "}
             </span>
