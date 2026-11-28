@@ -24,6 +24,14 @@ export function Nav() {
           >
             How it works
           </Link>
+          <a
+            href="https://github.com/Labi-Joy/fairlance"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full px-5 py-2 transition-colors hover:text-ink"
+          >
+            GitHub
+          </a>
         </nav>
         <Link
           href="/app"

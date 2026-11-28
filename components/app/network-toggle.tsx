@@ -5,18 +5,18 @@ import { CLUSTERS, type Cluster } from "@/lib/solana/cluster";
 
 const order: Cluster[] = ["devnet", "mainnet-beta"];
 
-export function NetworkToggle() {
+export function NetworkToggle({ className = "" }: { className?: string }) {
   const { cluster, setCluster } = useCluster();
 
   return (
-    <div className="hidden items-center gap-1 rounded-full bg-butter p-1 text-[12px] font-medium sm:inline-flex">
+    <div className={`inline-flex items-center gap-1 rounded-full bg-butter p-1 text-[11px] font-medium sm:text-[12px] ${className}`}>
       {order.map((c) => {
         const active = c === cluster;
         return (
           <button
             key={c}
             onClick={() => setCluster(c)}
-            className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors ${
+            className={`relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors sm:px-3 ${
               active ? "bg-ink text-cream" : "text-ink/70 hover:bg-cream"
             }`}
           >
