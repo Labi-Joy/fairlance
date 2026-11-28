@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { useCluster } from "@/components/providers/cluster-context";
+import { FaucetButton } from "@/components/app/faucet-button";
 
 export default function Dashboard() {
   const { connected, publicKey } = useWallet();
@@ -67,12 +68,15 @@ export default function Dashboard() {
             </span>
           </p>
         </div>
-        <Link
-          href="/app/new"
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-cream transition-transform hover:-translate-y-0.5"
-        >
-          + New escrow
-        </Link>
+        <div className="flex items-center gap-2">
+          <FaucetButton />
+          <Link
+            href="/app/new"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-cream transition-transform hover:-translate-y-0.5"
+          >
+            + New escrow
+          </Link>
+        </div>
       </div>
 
       <div className="mt-10 grid gap-5 md:grid-cols-3">

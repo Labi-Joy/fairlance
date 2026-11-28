@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
+import { SubmitDeliverable } from "@/components/app/submit-deliverable";
+import { FundMilestone } from "@/components/app/fund-milestone";
 
 export default async function JobDetail({ params }: PageProps<"/app/job/[id]">) {
   const { id } = await params;
@@ -86,12 +88,40 @@ export default async function JobDetail({ params }: PageProps<"/app/job/[id]">) 
         ))}
       </div>
 
-      <div className="mt-8 rounded-[24px] bg-butter/40 p-6 text-center ring-1 ring-ink/10">
-        <p className="text-[13px] text-ink/70">
-          Fund-on-chain lands in the next phase. Once Anchor is deployed, this
-          button will trigger the USDC transfer to escrow.
-        </p>
-      </div>
+      {milestones && milestones.length > 0 && (
+        <>
+          {milestones[0].status === "open" && (
+            <div className="mt-6">
+              <FundMilestone
+                milestoneId={milestones[0].id}
+                amountUsdc={Number(milestones[0].amount_usdc)}
+                escrowPda={milestones[0].escrow_pda}
+              />
+            </div>
+          )}
+          {milestones[0].status !== "open" &&
+            milestones[0].status !== "released" &&
+            milestones[0].status !== "refunded" && (
+              <div className="mt-6">
+                <SubmitDeliverable milestoneId={milestones[0].id} />
+              </div>
+            )}
+          {milestones[0].status === "released" && (
+            <div className="mt-6 rounded-[24px] bg-forest p-6 text-cream">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.15em] opacity-80">
+                Released
+              </div>
+              <div className="mt-2 font-display text-[22px] font-semibold">
+                USDC paid to freelancer.
+              </div>
+              <p className="mt-2 text-[13px] opacity-90">
+                The agent verified the deliverable and released the escrow
+                automatically.
+              </p>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }
