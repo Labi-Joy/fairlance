@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { VoiceRecorder } from "./voice-recorder";
+import { VerdictAudio } from "./verdict-audio";
 
 type Ruling = {
   verdict: "pass" | "fail" | "needs_human";
@@ -14,6 +16,7 @@ export function SubmitDeliverable({ milestoneId }: { milestoneId: string }) {
   const router = useRouter();
   const [url, setUrl] = useState("");
   const [kind, setKind] = useState<"url" | "repo" | "figma">("url");
+  const [voiceTranscript, setVoiceTranscript] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ruling, setRuling] = useState<Ruling | null>(null);
@@ -26,7 +29,7 @@ export function SubmitDeliverable({ milestoneId }: { milestoneId: string }) {
     const res = await fetch("/api/submit", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ milestoneId, kind, url }),
+      body: JSON.stringify({ milestoneId, kind, url, voiceTranscript }),
     });
     const data = await res.json();
     setLoading(false);
@@ -76,12 +79,14 @@ export function SubmitDeliverable({ milestoneId }: { milestoneId: string }) {
           className="block w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-[14px] text-ink placeholder:text-ink/35 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20"
         />
 
+        <VoiceRecorder onTranscript={setVoiceTranscript} />
+
         <button
           type="submit"
           disabled={loading}
           className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-[13px] font-medium text-cream transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
-          {loading ? "Verifying…" : "Submit for verification"}
+          {loading ? "Verifying..." : "Submit for verification"}
         </button>
 
         {error && (
@@ -133,8 +138,10 @@ export function SubmitDeliverable({ milestoneId }: { milestoneId: string }) {
             ))}
           </ul>
 
+          <VerdictAudio text={ruling.reasoning} />
+
           <div className="mt-4 border-t border-current/20 pt-3 font-mono text-[10px] opacity-60">
-            ruling hash: {ruling.ruling_hash.slice(0, 12)}…
+            ruling hash: {ruling.ruling_hash.slice(0, 12)}...
           </div>
         </div>
       )}

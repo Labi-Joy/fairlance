@@ -10,6 +10,7 @@ type Body = {
   milestoneId: string;
   kind: "url" | "repo" | "figma";
   url: string;
+  voiceTranscript?: string | null;
 };
 
 export async function POST(req: Request) {
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
   }
   const content = scrape.data?.markdown ?? "";
 
-  // 2. Create submission row
+  // 2. Create submission row (includes voice transcript if freelancer sent one)
   const { data: submission, error: sErr } = await db
     .from("submissions")
     .insert({
@@ -43,6 +44,7 @@ export async function POST(req: Request) {
       kind: body.kind,
       payload: { url: body.url, scraped_at: new Date().toISOString() },
       firecrawl_snapshot_url: scrape.data?.metadata?.sourceURL ?? body.url,
+      voice_transcript: body.voiceTranscript ?? null,
     })
     .select()
     .single();
@@ -50,10 +52,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: sErr?.message ?? "insert failed" }, { status: 500 });
   }
 
-  // 3. Agent verify
+  // 3. Agent verify (voice transcript joins the context when present)
+  const contentWithVoice = body.voiceTranscript
+    ? `FREELANCER'S VOICE STATEMENT (ElevenLabs transcription):\n"${body.voiceTranscript}"\n\n---\n\nSCRAPED DELIVERABLE:\n${content}`
+    : content;
+
   const ruling = await verifyWithAgent(
     milestone.acceptance_criteria,
-    content,
+    contentWithVoice,
     body.url
   );
 
