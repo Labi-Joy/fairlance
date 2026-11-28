@@ -161,10 +161,11 @@ export function FundMilestone({ milestoneId, amountUsdc, escrowPda }: Props) {
         </div>
         <button
           onClick={run}
-          disabled={!publicKey || stage !== "idle"}
+          disabled={!publicKey || (stage !== "idle" && !error)}
           className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 text-[13px] font-medium text-cream transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
-          {stage === "idle" && "Fund now"}
+          {stage === "idle" && !error && "Fund now"}
+          {stage === "idle" && error && "Try again"}
           {stage === "initing" && "Preparing..."}
           {stage === "building" && "Building..."}
           {stage === "signing" && "Sign in wallet..."}

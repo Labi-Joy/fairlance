@@ -13,14 +13,35 @@ export function Footer() {
             A hackathon build for Dev3pack 2026.
           </span>
         </div>
-        <div className="flex items-center gap-5 text-[12px] font-medium uppercase tracking-[0.1em] text-cream/60">
-          <a className="transition-colors hover:text-butter" href="#">
+        <div className="flex flex-wrap items-center gap-5 text-[12px] font-medium uppercase tracking-[0.1em] text-cream/60">
+          <a
+            className="transition-colors hover:text-butter"
+            href="https://github.com/Labi-Joy/fairlance"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            className="transition-colors hover:text-butter"
+            href="https://github.com/Labi-Joy/fairlance#how-it-works-technically"
+            target="_blank"
+            rel="noreferrer"
+          >
             Docs
           </a>
-          <a className="transition-colors hover:text-butter" href="#">
-            Contract
+          <a
+            className="transition-colors hover:text-butter"
+            href="https://explorer.solana.com/address/FhYkW1ex1dKGRZWLeLpnaF1LPRaRCAnJUTmXj9iBFfRt?cluster=devnet"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Mint
           </a>
-          <a className="transition-colors hover:text-butter" href="#">
+          <a
+            className="transition-colors hover:text-butter"
+            href="mailto:joyeden325@gmail.com"
+          >
             Contact
           </a>
         </div>
