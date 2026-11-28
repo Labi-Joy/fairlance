@@ -9,7 +9,7 @@ export function NetworkToggle({ className = "" }: { className?: string }) {
   const { cluster, setCluster } = useCluster();
 
   return (
-    <div className={`inline-flex items-center gap-1 rounded-full bg-butter p-1 text-[11px] font-medium sm:text-[12px] ${className}`}>
+    <div className={`items-center gap-1 rounded-full bg-butter p-1 text-[11px] font-medium sm:text-[12px] ${className}`}>
       {order.map((c) => {
         const active = c === cluster;
         return (

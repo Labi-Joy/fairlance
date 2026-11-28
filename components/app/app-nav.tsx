@@ -29,7 +29,7 @@ export function AppNav() {
           </Link>
         </nav>
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <NetworkToggle className="hidden sm:inline-flex" />
+          <NetworkToggle className="hidden sm:inline-flex sm:items-center" />
           <WalletButton />
         </div>
       </div>
@@ -46,7 +46,7 @@ export function AppNav() {
         >
           + Post
         </Link>
-        <NetworkToggle className="ml-auto shrink-0" />
+        <NetworkToggle className="ml-auto inline-flex shrink-0" />
       </nav>
     </header>
   );
