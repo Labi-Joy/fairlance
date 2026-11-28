@@ -33,7 +33,7 @@ export function FaucetButton() {
         disabled={!publicKey || loading}
         className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 bg-butter px-3 text-[12px] font-medium text-ink hover:bg-butter-deep disabled:opacity-60"
       >
-        {loading ? "Minting..." : "Get 1,000 test USDC"}
+        {loading ? "Minting..." : "Get test USDC + SOL"}
       </button>
       {result?.tx && (
         <a
