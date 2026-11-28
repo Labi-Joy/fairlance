@@ -7,7 +7,7 @@ export function Nav() {
       <div className="pointer-events-auto flex h-16 w-full max-w-[1040px] items-center justify-between rounded-full border border-ink/10 bg-cream/90 pl-5 pr-2.5 shadow-[0_8px_24px_-10px_rgba(50,30,15,0.12)] backdrop-blur-xl sm:h-[68px] sm:pl-6">
         <Link href="/" className="flex items-center gap-3">
           <LogoMark size={40} />
-          <span className="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink sm:text-[24px]">
+          <span className="font-display text-[18px] font-semibold tracking-[-0.02em] text-ink sm:text-[20px]">
             FairLance
           </span>
         </Link>
