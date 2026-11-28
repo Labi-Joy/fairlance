@@ -44,7 +44,7 @@ export async function buildFundTxClient(opts: {
 
   tx.add(createTransferInstruction(payerAta, vaultAta, payer, amount));
 
-  const { blockhash, lastValidBlockHeight } = await conn.getLatestBlockhash("finalized");
+  const { blockhash, lastValidBlockHeight } = await conn.getLatestBlockhash("confirmed");
   tx.recentBlockhash = blockhash;
   tx.lastValidBlockHeight = lastValidBlockHeight;
   tx.feePayer = payer;

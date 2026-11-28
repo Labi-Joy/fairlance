@@ -90,8 +90,9 @@ export function FundMilestone({ milestoneId, amountUsdc, escrowPda }: Props) {
     try {
       await logAttempt("pending");
       const sig = await connection.sendRawTransaction(signed.serialize(), {
-        skipPreflight: false,
-        maxRetries: 3,
+        skipPreflight: true,
+        maxRetries: 5,
+        preflightCommitment: "confirmed",
       });
       await connection.confirmTransaction(
         {
