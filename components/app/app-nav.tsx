@@ -8,9 +8,9 @@ export function AppNav() {
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <LogoMark size={36} className="sm:hidden" />
-          <LogoMark size={40} className="hidden sm:block" />
-          <span className="font-display text-[18px] font-semibold tracking-[-0.02em] text-ink sm:text-[20px]">
+          <LogoMark size={32} className="sm:hidden" />
+          <LogoMark size={36} className="hidden sm:block" />
+          <span className="font-display text-[16px] font-semibold tracking-[-0.02em] text-ink sm:text-[18px]">
             FairLance
           </span>
         </Link>

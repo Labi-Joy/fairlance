@@ -6,7 +6,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <LogoMark size={32} bg="oklch(0.91 0.065 95)" fg="oklch(0.19 0.015 60)" />
-          <span className="font-display text-[20px] font-semibold text-cream">
+          <span className="font-display text-[17px] font-semibold text-cream">
             FairLance
           </span>
           <span className="hidden text-[12px] text-cream/50 sm:inline">
