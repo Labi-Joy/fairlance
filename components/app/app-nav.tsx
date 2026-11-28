@@ -1,17 +1,15 @@
 import Link from "next/link";
 import { NetworkToggle } from "./network-toggle";
 import { WalletButton } from "./wallet-button";
+import { LogoMark } from "./logo-mark";
 
 export function AppNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-rosybrown sm:h-9 sm:w-9">
-            <span className="font-display text-[14px] font-semibold leading-none text-cream sm:text-[16px]">
-              F
-            </span>
-          </span>
+          <LogoMark size={36} className="sm:hidden" />
+          <LogoMark size={40} className="hidden sm:block" />
           <span className="font-display text-[18px] font-semibold tracking-[-0.02em] text-ink sm:text-[20px]">
             FairLance
           </span>
