@@ -23,7 +23,7 @@ import { homedir } from "node:os";
 
 const RPC = "https://api.devnet.solana.com";
 const MINT = "FhYkW1ex1dKGRZWLeLpnaF1LPRaRCAnJUTmXj9iBFfRt";
-const AMOUNT = 10_000_000n; // 10 FUSDC
+const AMOUNT = BigInt(10_000_000); // 10 FUSDC
 
 async function main() {
   const payer = Keypair.fromSecretKey(
