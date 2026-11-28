@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
-import { SubmitDeliverable } from "@/components/app/submit-deliverable";
-import { FundMilestone } from "@/components/app/fund-milestone";
+import { JobActions } from "@/components/app/job-actions";
 
 export default async function JobDetail({ params }: PageProps<"/app/job/[id]">) {
   const { id } = await params;
@@ -87,38 +86,17 @@ export default async function JobDetail({ params }: PageProps<"/app/job/[id]">) 
       </div>
 
       {milestones && milestones.length > 0 && (
-        <>
-          {milestones[0].status === "open" && (
-            <div className="mt-6">
-              <FundMilestone
-                milestoneId={milestones[0].id}
-                amountUsdc={Number(milestones[0].amount_usdc)}
-                escrowPda={milestones[0].escrow_pda}
-              />
-            </div>
-          )}
-          {milestones[0].status !== "open" &&
-            milestones[0].status !== "released" &&
-            milestones[0].status !== "refunded" && (
-              <div className="mt-6">
-                <SubmitDeliverable milestoneId={milestones[0].id} />
-              </div>
-            )}
-          {milestones[0].status === "released" && (
-            <div className="mt-6 rounded-[20px] bg-forest p-5 text-cream sm:rounded-[24px] sm:p-6">
-              <div className="text-[10px] font-semibold uppercase tracking-[0.15em] opacity-80">
-                Released
-              </div>
-              <div className="mt-2 font-display text-[22px] font-semibold">
-                USDC paid to freelancer.
-              </div>
-              <p className="mt-2 text-[13px] opacity-90">
-                The agent verified the deliverable and released the escrow
-                automatically.
-              </p>
-            </div>
-          )}
-        </>
+        <div className="mt-6">
+          <JobActions
+            jobId={job.id}
+            clientWallet={job.client_wallet}
+            freelancerWallet={job.freelancer_wallet}
+            milestoneId={milestones[0].id}
+            amountUsdc={Number(milestones[0].amount_usdc)}
+            escrowPda={milestones[0].escrow_pda}
+            status={milestones[0].status}
+          />
+        </div>
       )}
     </div>
   );
