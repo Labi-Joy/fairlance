@@ -39,11 +39,11 @@ export function SubmitDeliverable({ milestoneId }: { milestoneId: string }) {
   }
 
   return (
-    <div className="rounded-[24px] bg-cream p-6 ring-1 ring-ink/10">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-rosybrown">
+    <div className="rounded-[20px] bg-cream p-5 ring-1 ring-ink/10 sm:rounded-[24px] sm:p-6">
+      <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-rosybrown sm:text-[11px]">
         Submit deliverable
       </div>
-      <h3 className="mt-1 font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">
+      <h3 className="mt-1 font-display text-[20px] font-semibold tracking-[-0.02em] text-ink sm:text-[22px]">
         Hand it over for verification.
       </h3>
       <p className="mt-2 text-[13px] text-ink/60">

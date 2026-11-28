@@ -66,7 +66,7 @@ export default function NewEscrow() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
       <Link
         href="/app"
         className="inline-flex items-center gap-1 text-[13px] text-ink/60 transition-colors hover:text-ink"
@@ -74,14 +74,14 @@ export default function NewEscrow() {
         ← Dashboard
       </Link>
 
-      <div className="mt-6">
-        <div className="text-[12px] font-semibold uppercase tracking-[0.15em] text-rosybrown">
+      <div className="mt-5 sm:mt-6">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-rosybrown sm:text-[12px]">
           New escrow
         </div>
-        <h1 className="mt-2 font-display text-[40px] font-semibold tracking-[-0.03em] text-ink sm:text-[52px]">
+        <h1 className="mt-2 font-display text-[32px] font-semibold tracking-[-0.03em] text-ink sm:text-[44px] md:text-[52px]">
           Set the terms.
         </h1>
-        <p className="mt-3 max-w-xl text-[15px] text-ink/60">
+        <p className="mt-3 max-w-xl text-[14px] text-ink/60 sm:text-[15px]">
           Lock in the scope, deadline, and acceptance criteria. Once funded,
           the agent will enforce these against any work submitted.
         </p>
@@ -89,7 +89,7 @@ export default function NewEscrow() {
 
       <form
         onSubmit={onSubmit}
-        className="mt-10 space-y-6 rounded-[28px] bg-cream p-6 ring-1 ring-ink/10 sm:p-8"
+        className="mt-8 space-y-5 rounded-[24px] bg-cream p-5 ring-1 ring-ink/10 sm:mt-10 sm:space-y-6 sm:rounded-[28px] sm:p-8"
       >
         <Field label="Job title" required>
           <input
