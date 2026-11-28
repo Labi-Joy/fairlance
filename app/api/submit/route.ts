@@ -95,6 +95,23 @@ export async function POST(req: Request) {
         : "submitted";
   await db.from("milestones").update({ status: newStatus }).eq("id", body.milestoneId);
 
+  // 6. Auto-release USDC on pass
+  let autoRelease: { tx?: string; error?: string } | null = null;
+  if (ruling.verdict === "pass") {
+    try {
+      const origin = new URL(req.url).origin;
+      const r = await fetch(`${origin}/api/milestone/${body.milestoneId}/release`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ recipient: "freelancer", reason: "verified" }),
+      });
+      const j = await r.json();
+      autoRelease = r.ok ? { tx: j.tx } : { error: j.error };
+    } catch (e) {
+      autoRelease = { error: e instanceof Error ? e.message : "release failed" };
+    }
+  }
+
   return NextResponse.json({
     submissionId: submission.id,
     rulingId: rulingRow?.id,
@@ -102,5 +119,6 @@ export async function POST(req: Request) {
     reasoning: ruling.reasoning,
     criteria: ruling.criteria_results,
     ruling_hash,
+    autoRelease,
   });
 }
