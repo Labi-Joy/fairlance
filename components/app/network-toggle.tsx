@@ -9,7 +9,7 @@ export function NetworkToggle() {
   const { cluster, setCluster } = useCluster();
 
   return (
-    <div className="inline-flex items-center gap-1 rounded-full bg-butter p-1 text-[12px] font-medium">
+    <div className="hidden items-center gap-1 rounded-full bg-butter p-1 text-[12px] font-medium sm:inline-flex">
       {order.map((c) => {
         const active = c === cluster;
         const disabled = c === "mainnet-beta";

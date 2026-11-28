@@ -17,7 +17,7 @@ export default async function JobDetail({ params }: PageProps<"/app/job/[id]">) 
     .order("idx", { ascending: true });
 
   return (
-    <div className="mx-auto max-w-4xl px-5 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-14">
       <Link
         href="/app"
         className="inline-flex items-center gap-1 text-[13px] text-ink/60 transition-colors hover:text-ink"
@@ -25,57 +25,55 @@ export default async function JobDetail({ params }: PageProps<"/app/job/[id]">) 
         ← Dashboard
       </Link>
 
-      <div className="mt-6 flex items-start justify-between gap-6">
-        <div>
-          <div className="text-[12px] font-semibold uppercase tracking-[0.15em] text-rosybrown">
-            Job · {job.status}
-          </div>
-          <h1 className="mt-2 font-display text-[36px] font-semibold tracking-[-0.03em] text-ink sm:text-[48px]">
-            {job.title}
-          </h1>
-          {job.description && (
-            <p className="mt-3 max-w-2xl text-[15px] text-ink/70">
-              {job.description}
-            </p>
-          )}
+      <div className="mt-5 sm:mt-6">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-rosybrown sm:text-[12px]">
+          Job · {job.status}
         </div>
+        <h1 className="mt-2 font-display text-[28px] font-semibold tracking-[-0.03em] text-ink sm:text-[36px] md:text-[44px]">
+          {job.title}
+        </h1>
+        {job.description && (
+          <p className="mt-3 max-w-2xl text-[14px] text-ink/70 sm:text-[15px]">
+            {job.description}
+          </p>
+        )}
       </div>
 
-      <div className="mt-10 space-y-4">
+      <div className="mt-8 space-y-4 sm:mt-10">
         {(milestones ?? []).map((m) => (
           <article
             key={m.id}
-            className="rounded-[24px] bg-cream p-6 ring-1 ring-ink/10"
+            className="rounded-[20px] bg-cream p-5 ring-1 ring-ink/10 sm:rounded-[24px] sm:p-6"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-rosybrown">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+              <div className="min-w-0">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-rosybrown sm:text-[11px]">
                   Milestone #{m.idx}
                 </div>
-                <h2 className="mt-1 font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">
+                <h2 className="mt-1 font-display text-[20px] font-semibold tracking-[-0.02em] text-ink sm:text-[22px]">
                   {m.title}
                 </h2>
               </div>
-              <div className="text-right">
-                <div className="font-display text-[28px] font-semibold text-ink">
+              <div className="text-left sm:text-right">
+                <div className="font-display text-[26px] font-semibold text-ink sm:text-[28px]">
                   ${Number(m.amount_usdc).toLocaleString()}
                 </div>
-                <div className="text-[11px] uppercase tracking-wider text-ink/50">
+                <div className="text-[10px] uppercase tracking-wider text-ink/50 sm:text-[11px]">
                   USDC
                 </div>
               </div>
             </div>
 
             <div className="mt-4 rounded-xl bg-butter/50 p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-rosybrown">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-rosybrown sm:text-[11px]">
                 Acceptance criteria
               </div>
-              <pre className="mt-2 whitespace-pre-wrap font-sans text-[14px] text-ink/80">
+              <pre className="mt-2 whitespace-pre-wrap font-sans text-[13px] text-ink/80 sm:text-[14px]">
                 {m.acceptance_criteria}
               </pre>
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-[12px] text-ink/60">
+            <div className="mt-4 flex flex-col items-start gap-2 border-t border-ink/10 pt-4 text-[12px] text-ink/60 sm:flex-row sm:items-center sm:justify-between">
               <span>
                 Deadline:{" "}
                 {m.deadline ? new Date(m.deadline).toLocaleString() : "—"}
@@ -107,7 +105,7 @@ export default async function JobDetail({ params }: PageProps<"/app/job/[id]">) 
               </div>
             )}
           {milestones[0].status === "released" && (
-            <div className="mt-6 rounded-[24px] bg-forest p-6 text-cream">
+            <div className="mt-6 rounded-[20px] bg-forest p-5 text-cream sm:rounded-[24px] sm:p-6">
               <div className="text-[10px] font-semibold uppercase tracking-[0.15em] opacity-80">
                 Released
               </div>
