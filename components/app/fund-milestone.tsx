@@ -5,6 +5,7 @@ import { useWallet, useConnection } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
 import { buildFundTxClient, toSmallest } from "@/lib/solana/build-client-tx";
 import { explorerUrl } from "@/lib/solana/cluster";
+import { useCluster } from "@/components/providers/cluster-context";
 
 type Props = {
   milestoneId: string;
@@ -17,6 +18,7 @@ type Stage = "idle" | "initing" | "building" | "signing" | "sending" | "confirme
 export function FundMilestone({ milestoneId, amountUsdc, escrowPda }: Props) {
   const { publicKey, signTransaction } = useWallet();
   const { connection } = useConnection();
+  const { cluster } = useCluster();
   const [stage, setStage] = useState<Stage>("idle");
   const [error, setError] = useState<string | null>(null);
   const [tx, setTx] = useState<string | null>(null);
@@ -45,7 +47,7 @@ export function FundMilestone({ milestoneId, amountUsdc, escrowPda }: Props) {
     setTx(null);
 
     setStage("initing");
-    const initRes = await fetch(`/api/milestone/${milestoneId}/init-vault`, { method: "POST" });
+    const initRes = await fetch(`/api/milestone/${milestoneId}/init-vault?cluster=${cluster}`, { method: "POST" });
     const init = await initRes.json();
     if (!initRes.ok) {
       setError(init.error);
@@ -130,7 +132,7 @@ export function FundMilestone({ milestoneId, amountUsdc, escrowPda }: Props) {
           automatically on pass.
         </p>
         <a
-          href={explorerUrl("devnet", "tx", tx)}
+          href={explorerUrl(cluster, "tx", tx)}
           target="_blank"
           rel="noreferrer"
           className="mt-3 inline-flex max-w-full items-center gap-1.5 overflow-hidden truncate rounded-full bg-cream/15 px-3 py-1.5 font-mono text-[11px] text-cream hover:bg-cream/25"
@@ -171,7 +173,7 @@ export function FundMilestone({ milestoneId, amountUsdc, escrowPda }: Props) {
       </div>
       {escrowPda && (
         <a
-          href={explorerUrl("devnet", "address", escrowPda)}
+          href={explorerUrl(cluster, "address", escrowPda)}
           target="_blank"
           rel="noreferrer"
           className="mt-3 inline-block overflow-hidden truncate font-mono text-[10px] text-ink/50 hover:text-ink hover:underline"

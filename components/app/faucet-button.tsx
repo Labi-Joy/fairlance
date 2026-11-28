@@ -3,9 +3,12 @@
 import { useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { explorerUrl } from "@/lib/solana/cluster";
+import { useCluster } from "@/components/providers/cluster-context";
 
 export function FaucetButton() {
   const { publicKey } = useWallet();
+  const { cluster } = useCluster();
+  if (cluster === "mainnet-beta") return null;
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ tx?: string; error?: string } | null>(null);
 
